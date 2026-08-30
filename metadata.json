@@ -1,0 +1,6 @@
+{
+  "name": "Dare to Dream",
+  "description": "Empowering Children. Building Futures. South African non-profit organisation providing remedial education to underprivileged children in Eersterust, Pretoria.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

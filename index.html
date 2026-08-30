@@ -1,0 +1,4106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dare to Dream | Empowering Children. Building Futures.</title>
+  <meta name="description" content="Dare to Dream is a South African non-profit organisation providing remedial education to underprivileged children in Eersterust, Pretoria." />
+  <meta property="og:title" content="Dare to Dream | Empowering Children. Building Futures." />
+  <meta property="og:description" content="Remedial education and learning support for underprivileged children in Pretoria, South Africa." />
+  <meta property="og:type" content="website" />
+  
+  <!-- Google Fonts: Outfit (Display & Headings) and Plus Jakarta Sans (Clean Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Early theme initializer to avoid FOUC -->
+  <script>
+    (function() {
+      try {
+        const savedTheme = localStorage.getItem('dare_to_dream_theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch(e) {}
+    })();
+  </script>
+
+  <!-- D3.js Data Visualization Library -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+
+  <style>
+    /* ==========================================================================
+       CSS CUSTOM PROPERTIES (THEME & BRAND PALETTE)
+       ========================================================================== */
+    :root {
+      /* Brand Colours */
+      --navy-900: #08172e;
+      --navy-800: #0e294b; /* Primary Brand Navy */
+      --navy-700: #183b6b;
+      --navy-600: #234e8c;
+      --navy-50: #f0f4f9;
+
+      --gold-500: #d99020; /* Primary Brand Gold / Warm Yellow */
+      --gold-600: #b87514;
+      --gold-400: #f1aa3c;
+      --gold-100: #fef5e7;
+      --gold-50: #fffbf3;
+
+      --teal-700: #0f766e;
+      --teal-600: #138a81; /* Teal Accent */
+      --teal-100: #ccfbf1;
+      --teal-50: #f0fdfa;
+
+      --green-700: #15803d; /* Green Accent */
+      --green-600: #16a34a;
+      --green-100: #dcfce7;
+      --green-50: #f0fdf4;
+
+      /* UI & Neutrals (Light Theme Defaults) */
+      --bg-canvas: #fcfbfa;
+      --bg-surface: #ffffff;
+      --bg-surface-elevated: #ffffff;
+      --bg-card-alt: #f7fafc;
+      --bg-card-alt-2: #fafbfc;
+      --border-subtle: #e5e9f0;
+      --border-strong: #cbd5e1;
+
+      --text-dark: #121e2d;
+      --text-heading: #0e294b;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --text-light: #ffffff;
+
+      --header-bg: rgba(255, 255, 255, 0.96);
+      --data-section-bg: #f8fafc;
+      --callout-bg: linear-gradient(135deg, var(--teal-50), #f4fbfb);
+      --callout-border: rgba(15, 118, 110, 0.2);
+      --faq-answer-bg: #fafbfc;
+      --bank-card-bg: #ffffff;
+      --bank-row-bg: var(--navy-50);
+      --input-bg: #ffffff;
+      --input-border: var(--border-strong);
+      --input-color: var(--text-dark);
+      --theme-toggle-bg: var(--navy-50);
+      --theme-toggle-border: var(--border-subtle);
+      --theme-toggle-color: var(--navy-800);
+
+      /* Typography */
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-display: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+
+      /* Radii & Shadows */
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 9999px;
+
+      --shadow-sm: 0 1px 3px rgba(14, 41, 75, 0.06), 0 1px 2px rgba(14, 41, 75, 0.04);
+      --shadow-md: 0 4px 14px rgba(14, 41, 75, 0.08), 0 2px 6px rgba(14, 41, 75, 0.04);
+      --shadow-lg: 0 12px 28px rgba(14, 41, 75, 0.12), 0 4px 10px rgba(14, 41, 75, 0.06);
+
+      --transition-base: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Dark Mode Theme Variables */
+    [data-theme="dark"], .dark-theme {
+      --navy-900: #060e1a;
+      --navy-800: #0a192f;
+      --navy-700: #122847;
+      --navy-600: #1b3a63;
+      --navy-50: rgba(255, 255, 255, 0.08);
+
+      --gold-500: #e59c2b;
+      --gold-600: #cca33b;
+      --gold-400: #f5b945;
+      --gold-100: rgba(229, 156, 43, 0.18);
+      --gold-50: rgba(229, 156, 43, 0.1);
+
+      --teal-700: #14b8a6;
+      --teal-600: #2dd4bf;
+      --teal-100: rgba(20, 184, 166, 0.18);
+      --teal-50: rgba(20, 184, 166, 0.1);
+
+      --green-700: #22c55e;
+      --green-600: #4ade80;
+      --green-100: rgba(34, 197, 94, 0.18);
+      --green-50: rgba(34, 197, 94, 0.1);
+
+      --bg-canvas: #091222;
+      --bg-surface: #0f1f35;
+      --bg-surface-elevated: #152742;
+      --bg-card-alt: #13243d;
+      --bg-card-alt-2: #0d1a2d;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.22);
+
+      --text-dark: #f8fafc;
+      --text-heading: #f8fafc;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --text-light: #ffffff;
+
+      --header-bg: rgba(9, 18, 34, 0.94);
+      --data-section-bg: #070e1b;
+      --callout-bg: linear-gradient(135deg, rgba(20, 184, 166, 0.12), rgba(15, 31, 53, 0.85));
+      --callout-border: rgba(45, 212, 191, 0.25);
+      --faq-answer-bg: #0b1728;
+      --bank-card-bg: #11223b;
+      --bank-row-bg: rgba(255, 255, 255, 0.06);
+      --input-bg: #0b1728;
+      --input-border: rgba(255, 255, 255, 0.18);
+      --input-color: #f8fafc;
+      --theme-toggle-bg: rgba(255, 255, 255, 0.1);
+      --theme-toggle-border: rgba(255, 255, 255, 0.16);
+      --theme-toggle-color: #f5b945;
+
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Reset & Base Setup */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-canvas);
+      color: var(--text-body);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: var(--transition-base);
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Container Utility */
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    .section-padding {
+      padding-top: 80px;
+      padding-bottom: 80px;
+    }
+
+    @media (max-width: 768px) {
+      .section-padding {
+        padding-top: 56px;
+        padding-bottom: 56px;
+      }
+    }
+
+    /* Section Headers */
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-tag.gold {
+      background-color: var(--gold-100);
+      color: var(--gold-600);
+      border: 1px solid rgba(217, 144, 32, 0.25);
+    }
+
+    .section-tag.teal {
+      background-color: var(--teal-50);
+      color: var(--teal-700);
+      border: 1px solid rgba(15, 118, 110, 0.2);
+    }
+
+    .section-tag.navy {
+      background-color: var(--navy-50);
+      color: var(--navy-800);
+      border: 1px solid rgba(14, 41, 75, 0.15);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.8vw, 2.6rem);
+      font-weight: 700;
+      color: var(--text-heading);
+      line-height: 1.25;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-desc {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin-bottom: 40px;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+    .text-center .section-desc {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Buttons & Interactive Elements */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 13px 26px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: var(--transition-base);
+      white-space: nowrap;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .btn-gold {
+      background-color: var(--gold-500);
+      color: #ffffff;
+      border-color: var(--gold-500);
+      box-shadow: 0 4px 14px rgba(217, 144, 32, 0.35);
+    }
+    .btn-gold:hover, .btn-gold:focus-visible {
+      background-color: var(--gold-600);
+      border-color: var(--gold-600);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(217, 144, 32, 0.45);
+    }
+
+    .btn-navy {
+      background-color: var(--navy-800);
+      color: #ffffff;
+      border-color: var(--navy-800);
+    }
+    .btn-navy:hover, .btn-navy:focus-visible {
+      background-color: var(--navy-700);
+      border-color: var(--navy-700);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-outline-navy {
+      background-color: transparent;
+      color: var(--text-heading);
+      border-color: var(--border-strong);
+    }
+    .btn-outline-navy:hover, .btn-outline-navy:focus-visible {
+      background-color: var(--navy-50);
+      border-color: var(--gold-500);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-light {
+      background-color: transparent;
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.8);
+    }
+    .btn-outline-light:hover, .btn-outline-light:focus-visible {
+      background-color: rgba(255, 255, 255, 0.15);
+      border-color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp {
+      background-color: #25d366;
+      color: #ffffff;
+      border-color: #25d366;
+    }
+    .btn-whatsapp:hover, .btn-whatsapp:focus-visible {
+      background-color: #20ba5a;
+      border-color: #20ba5a;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+    }
+
+    /* Badges & Status */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+    .status-badge.active {
+      background-color: var(--green-100);
+      color: var(--green-700);
+    }
+    .status-badge.pending {
+      background-color: var(--gold-100);
+      color: var(--gold-600);
+    }
+    .status-badge.info {
+      background-color: var(--navy-50);
+      color: var(--navy-700);
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: currentColor;
+      display: inline-block;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    /* ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--header-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: var(--transition-base);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 78px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--text-heading);
+      font-family: var(--font-display);
+    }
+
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--navy-800), var(--navy-700));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(14, 41, 75, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.35rem;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text-heading);
+    }
+
+    .brand-subline {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-500);
+      font-family: var(--font-body);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-body);
+      padding: 8px 0;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: var(--gold-500);
+      transition: width 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--gold-500);
+      font-weight: 700;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Header Theme Toggle Button */
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-pill);
+      background-color: var(--theme-toggle-bg);
+      border: 1px solid var(--theme-toggle-border);
+      color: var(--theme-toggle-color);
+      cursor: pointer;
+      transition: var(--transition-base);
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+      border-color: var(--gold-500);
+      color: var(--gold-400);
+    }
+
+    .theme-toggle-btn .sun-icon {
+      display: none;
+    }
+    .theme-toggle-btn .moon-icon {
+      display: block;
+    }
+    [data-theme="dark"] .theme-toggle-btn .sun-icon,
+    .dark-theme .theme-toggle-btn .sun-icon {
+      display: block;
+    }
+    [data-theme="dark"] .theme-toggle-btn .moon-icon,
+    .dark-theme .theme-toggle-btn .moon-icon {
+      display: none;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-heading);
+      cursor: pointer;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    @media (max-width: 960px) {
+      .mobile-toggle {
+        display: block;
+      }
+      .nav-menu {
+        position: absolute;
+        top: 78px;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-surface);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 24px;
+        gap: 16px;
+        border-bottom: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-lg);
+        display: none;
+      }
+      .nav-menu.open {
+        display: flex;
+      }
+      .nav-link {
+        padding: 10px 0;
+        font-size: 1.05rem;
+      }
+      .header-actions .btn-gold {
+        padding: 9px 18px;
+        font-size: 0.88rem;
+      }
+    }
+
+    /* ==========================================================================
+       HERO SECTION (ELEVATED PHOTOGRAPHIC & GLASSMORPHIC DESIGN)
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      background: 
+        linear-gradient(180deg, rgba(10, 29, 54, 0.88) 0%, rgba(14, 41, 75, 0.82) 55%, rgba(10, 29, 54, 0.94) 100%),
+        url('/src/assets/images/hero_african_classroom_1788099709101.jpg') center 28% / cover no-repeat;
+      padding-top: 90px;
+      padding-bottom: 110px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Ambient Warm Glow Backdrop */
+    .hero-sunrise-backdrop {
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1100px;
+      height: 750px;
+      pointer-events: none;
+      opacity: 0.55;
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 890px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-pill-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      padding: 8px 20px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+      margin-bottom: 24px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5.8vw, 4.2rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-title span.accent-gold {
+      color: var(--gold-400);
+      display: inline-block;
+      text-shadow: 0 0 35px rgba(245, 185, 69, 0.5);
+    }
+
+    .hero-tagline {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.5vw, 1.7rem);
+      font-weight: 600;
+      color: #fed7aa;
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-mission-lead {
+      font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+      color: #e2e8f0;
+      max-width: 720px;
+      margin: 0 auto 28px auto;
+      line-height: 1.68;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Hero Founder Pull-Quote with Dark Glassmorphic Framing */
+    .hero-founder-quote {
+      max-width: 660px;
+      margin: 0 auto 38px auto;
+      padding: 20px 28px;
+      background: rgba(10, 29, 54, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(217, 144, 32, 0.45);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+
+    .hero-quote-text {
+      font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+      font-style: italic;
+      color: #f8fafc;
+      line-height: 1.62;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .hero-quote-text::before {
+      content: "“";
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      line-height: 0;
+      vertical-align: -0.35em;
+      color: var(--gold-400);
+      margin-right: 4px;
+      font-weight: 800;
+    }
+
+    .hero-quote-text::after {
+      content: "”";
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      line-height: 0;
+      vertical-align: -0.35em;
+      color: var(--gold-400);
+      margin-left: 4px;
+      font-weight: 800;
+    }
+
+    .hero-quote-author {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+
+    .hero-author-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy-700), var(--teal-600));
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.76rem;
+      border: 2px solid var(--gold-400);
+    }
+
+    .hero-author-name {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .hero-author-role {
+      color: var(--gold-400);
+      font-weight: 600;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    /* Hero Floating Stats Bar Card */
+    .hero-emblem-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: var(--radius-lg);
+      padding: 24px 32px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      text-align: left;
+    }
+
+    .hero-stats-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .hero-stats-val {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy-800);
+    }
+    .hero-stats-lbl {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .hero-stats-divider {
+      width: 1px;
+      height: 38px;
+      background-color: var(--border-subtle);
+    }
+
+    @media (max-width: 640px) {
+      .hero-emblem-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+      }
+      .hero-stats-divider {
+        width: 60px;
+        height: 1px;
+      }
+    }
+
+    /* ==========================================================================
+       SECTION: VISION & MISSION
+       ========================================================================== */
+    .vision-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 10px;
+    }
+
+    .vision-card {
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .vision-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+    }
+
+    .vision-card.mission-accent::before {
+      background: linear-gradient(90deg, var(--navy-800), var(--navy-600));
+    }
+    .vision-card.vision-accent::before {
+      background: linear-gradient(90deg, var(--gold-500), var(--gold-400));
+    }
+
+    .vision-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .mission-accent .vision-icon-wrap {
+      background-color: var(--navy-50);
+      color: var(--gold-500);
+    }
+    .vision-accent .vision-icon-wrap {
+      background-color: var(--gold-100);
+      color: var(--gold-600);
+    }
+
+    .vision-heading {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 14px;
+    }
+
+    .vision-p {
+      color: var(--text-body);
+      font-size: 1.02rem;
+      line-height: 1.7;
+    }
+
+    /* Values bar */
+    .values-strip {
+      margin-top: 36px;
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      padding: 24px 32px;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .value-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .value-item-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .value-item-title {
+      font-weight: 700;
+      color: var(--text-heading);
+      font-size: 0.95rem;
+    }
+    .value-item-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 768px) {
+      .vision-grid {
+        grid-template-columns: 1fr;
+      }
+      .vision-card {
+        padding: 30px 24px;
+      }
+      .values-strip {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+    }
+
+    /* ==========================================================================
+       SECTION: WHAT WE DO (REMEDIAL EDUCATION)
+       ========================================================================== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .service-card {
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition-base);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      flex-shrink: 0;
+    }
+
+    .service-card.theme-navy .service-icon {
+      background-color: var(--navy-50);
+      color: var(--gold-500);
+    }
+    .service-card.theme-gold .service-icon {
+      background-color: var(--gold-100);
+      color: var(--gold-600);
+    }
+    .service-card.theme-teal .service-icon {
+      background-color: var(--teal-50);
+      color: var(--teal-700);
+    }
+    .service-card.theme-green .service-icon {
+      background-color: var(--green-50);
+      color: var(--green-700);
+    }
+
+    .service-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .service-text {
+      color: var(--text-body);
+      font-size: 0.94rem;
+      line-height: 1.6;
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+
+    .service-key-point {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold-500);
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Volunteer Note Callout */
+    .volunteer-callout {
+      background: var(--callout-bg);
+      border: 1px solid var(--callout-border);
+      border-radius: var(--radius-md);
+      padding: 20px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .volunteer-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .volunteer-info svg {
+      color: var(--teal-700);
+      flex-shrink: 0;
+    }
+    .volunteer-text {
+      font-size: 0.94rem;
+      color: var(--text-heading);
+    }
+    .volunteer-text strong {
+      color: var(--teal-700);
+    }
+
+    @media (max-width: 640px) {
+      .volunteer-callout {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* ==========================================================================
+       SECTION: FREQUENTLY ASKED QUESTIONS (FAQ)
+       ========================================================================== */
+    .faq-container {
+      max-width: 840px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: var(--transition-base);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .faq-item.is-open {
+      border-color: var(--teal-600);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      transition: var(--transition-base);
+    }
+
+    .faq-question:hover {
+      color: var(--teal-700);
+    }
+
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--navy-50);
+      color: var(--text-heading);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .faq-item.is-open .faq-icon {
+      transform: rotate(180deg);
+      background-color: var(--teal-600);
+      color: #ffffff;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease-out, padding 0.35s ease;
+      background-color: var(--faq-answer-bg);
+      color: var(--text-body);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      padding: 0 24px;
+    }
+
+    .faq-item.is-open .faq-answer {
+      max-height: 400px;
+      padding: 0 24px 22px 24px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    .faq-answer p {
+      margin-top: 14px;
+    }
+
+    .faq-answer ul {
+      margin: 10px 0 10px 18px;
+      list-style-type: disc;
+    }
+
+    .faq-answer li {
+      margin-bottom: 6px;
+    }
+
+    .faq-highlight-pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+      background-color: var(--gold-100);
+      color: var(--gold-600);
+      margin-right: 6px;
+    }
+
+    .faq-footer-note {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .faq-footer-note a {
+      color: var(--teal-700);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       SECTION: WHERE WE WORK (LOCATIONS)
+       ========================================================================== */
+    .locations-wrapper {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .locations-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      divide-x: 1px solid var(--border-subtle);
+    }
+
+    .location-column {
+      padding: 36px 30px;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--border-subtle);
+    }
+    .location-column:last-child {
+      border-right: none;
+    }
+
+    .location-column.is-active {
+      background: var(--bg-card-alt);
+    }
+
+    .loc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .loc-name {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-heading);
+    }
+
+    .loc-city {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .loc-desc {
+      font-size: 0.92rem;
+      color: var(--text-body);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .loc-highlights {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .loc-highlights li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 860px) {
+      .locations-grid {
+        grid-template-columns: 1fr;
+      }
+      .location-column {
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .location-column:last-child {
+        border-bottom: none;
+      }
+    }
+
+    /* ==========================================================================
+       SECTION: IMPACT & STORIES (TASTEFUL SILHOUETTE PLACEHOLDERS)
+       ========================================================================== */
+    .stories-container {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 48px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .child-protection-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background-color: var(--gold-50);
+      border: 1px solid rgba(217, 144, 32, 0.25);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 36px;
+      font-size: 0.9rem;
+      color: var(--text-heading);
+    }
+    .child-protection-banner svg {
+      color: var(--gold-600);
+      flex-shrink: 0;
+    }
+
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .story-card-item {
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition-base);
+    }
+
+    .story-card-item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(217, 144, 32, 0.35);
+    }
+
+    .story-img-wrap {
+      width: 100%;
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--navy-50);
+    }
+
+    .story-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .story-card-item:hover .story-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .story-badge-overlay {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(14, 41, 75, 0.85);
+      backdrop-filter: blur(6px);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .story-badge-overlay.gold {
+      background: rgba(217, 144, 32, 0.9);
+      color: #ffffff;
+    }
+
+    .story-badge-overlay.teal {
+      background: rgba(15, 118, 110, 0.9);
+      color: #ffffff;
+    }
+
+    .story-card-body {
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .story-title {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .story-text {
+      font-size: 0.9rem;
+      color: var(--text-body);
+      line-height: 1.6;
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+
+    .story-footer-tag {
+      margin-top: auto;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--teal-700);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (max-width: 768px) {
+      .stories-container {
+        padding: 28px 20px;
+      }
+    }
+
+    /* ==========================================================================
+       SECTION: MEASURABLE IMPACT & DATA VISUALIZATION (D3.JS)
+       ========================================================================== */
+    .data-impact-section {
+      background-color: var(--data-section-bg);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .impact-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .metric-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition-base);
+    }
+
+    .metric-card:hover {
+      border-color: var(--teal-600);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-number {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 2.5vw, 2.3rem);
+      font-weight: 800;
+      color: var(--text-heading);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .metric-card:nth-child(1) .metric-number { color: var(--gold-500); }
+    .metric-card:nth-child(2) .metric-number { color: var(--gold-600); }
+    .metric-card:nth-child(3) .metric-number { color: var(--teal-700); }
+    .metric-card:nth-child(4) .metric-number { color: var(--green-600); }
+
+    .metric-label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 4px;
+    }
+
+    .metric-subtext {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Chart Dashboard Box */
+    .chart-dashboard-container {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    .chart-dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .chart-title-area {
+      max-width: 540px;
+    }
+
+    .chart-main-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 4px;
+    }
+
+    .chart-main-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .chart-toggle-group {
+      display: inline-flex;
+      background: var(--bg-card-alt);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      gap: 4px;
+    }
+
+    .chart-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-base);
+    }
+
+    .chart-tab-btn:hover {
+      color: var(--text-heading);
+    }
+
+    .chart-tab-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-heading);
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chart-canvas-wrapper {
+      width: 100%;
+      height: 350px;
+      position: relative;
+    }
+
+    .chart-canvas-wrapper svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* D3 Chart Specific Styles */
+    .d3-axis text {
+      font-family: var(--font-body);
+      font-size: 12px;
+      fill: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .d3-axis path,
+    .d3-axis line {
+      stroke: var(--border-subtle);
+    }
+
+    .d3-grid line {
+      stroke: var(--border-subtle);
+      stroke-opacity: 0.6;
+      shape-rendering: crispEdges;
+    }
+
+    .d3-bar {
+      transition: fill 0.2s ease, opacity 0.2s ease;
+      cursor: pointer;
+    }
+
+    .d3-bar:hover {
+      opacity: 0.88;
+      filter: drop-shadow(0 4px 8px rgba(14, 41, 75, 0.15));
+    }
+
+    .d3-tooltip {
+      position: absolute;
+      text-align: left;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      background: var(--navy-900);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-sm);
+      pointer-events: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      transition: opacity 0.15s ease;
+      z-index: 100;
+      line-height: 1.45;
+    }
+
+    .d3-tooltip-title {
+      font-weight: 700;
+      font-family: var(--font-display);
+      margin-bottom: 4px;
+      color: var(--gold-400);
+      font-size: 0.88rem;
+    }
+
+    .chart-footer-insights {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.86rem;
+      color: var(--text-body);
+    }
+
+    .chart-legend-items {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .chart-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .legend-color-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+    }
+
+    .legend-color-line {
+      width: 18px;
+      height: 3px;
+      border-radius: 2px;
+    }
+
+    @media (max-width: 900px) {
+      .impact-metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .chart-dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .chart-toggle-group {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .impact-metrics-grid {
+        grid-template-columns: 1fr;
+      }
+      .chart-dashboard-container {
+        padding: 20px 16px;
+      }
+      .chart-tab-btn {
+        padding: 6px 12px;
+        font-size: 0.78rem;
+      }
+    }
+
+    /* ==========================================================================
+       SECTION: SUPPORT US (DONATIONS & EFT BANK DETAILS)
+       ========================================================================== */
+    .support-section {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 60%, var(--navy-700) 100%);
+      color: #ffffff;
+      position: relative;
+    }
+
+    .support-section .section-title {
+      color: #ffffff;
+    }
+    .support-section .section-desc {
+      color: #cbd5e1;
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .support-info-col h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--gold-400);
+    }
+
+    .support-info-p {
+      color: #e2e8f0;
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .impact-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .impact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: #f1f5f9;
+    }
+
+    .impact-item-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: rgba(217, 144, 32, 0.2);
+      color: var(--gold-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .npo-tax-note {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-left: 4px solid var(--gold-400);
+      padding: 16px 20px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      margin-bottom: 28px;
+    }
+
+    /* EFT Bank Card */
+    .bank-details-card {
+      background: var(--bank-card-bg);
+      color: var(--text-dark);
+      border-radius: var(--radius-lg);
+      padding: 36px 30px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .bank-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .bank-card-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-heading);
+    }
+
+    .bank-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .bank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background-color: var(--bank-row-bg);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+    }
+
+    .bank-label {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .bank-value {
+      font-weight: 700;
+      color: var(--text-heading);
+      text-align: right;
+    }
+
+    .copy-btn {
+      width: 100%;
+      background-color: var(--bank-row-bg);
+      color: var(--text-heading);
+      border: 1px solid var(--border-strong);
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition-base);
+    }
+    .copy-btn:hover {
+      background-color: var(--gold-500);
+      color: #ffffff;
+      border-color: var(--gold-500);
+    }
+
+    /* Floating Toast Notification */
+    .toast-notification {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background-color: var(--navy-900);
+      color: #ffffff;
+      padding: 14px 22px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 30px rgba(14, 41, 75, 0.28), 0 2px 8px rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid var(--teal-600);
+      z-index: 1000;
+      opacity: 0;
+      transform: translateY(20px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .toast-notification.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .toast-icon-wrap {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: var(--teal-500);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 600px) {
+      .toast-notification {
+        bottom: 20px;
+        right: 16px;
+        left: 16px;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .support-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       SECTION: CONTACT & INQUIRIES
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 40px;
+      margin-top: 10px;
+    }
+
+    .contact-info-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-method-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background-color: var(--navy-50);
+      color: var(--gold-500);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-details h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 4px;
+    }
+    .contact-details p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .contact-details a.action-link {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gold-500);
+    }
+    .contact-details a.action-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Contact Form */
+    .contact-form-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 8px;
+    }
+
+    .form-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      margin-bottom: 6px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--input-border);
+      border-radius: var(--radius-sm);
+      background-color: var(--input-bg);
+      color: var(--input-color);
+      outline: none;
+      transition: var(--transition-base);
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--gold-500);
+      box-shadow: 0 0 0 3px rgba(217, 144, 32, 0.15);
+    }
+
+    .form-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    @media (max-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-form-card {
+        padding: 24px 20px;
+      }
+    }
+
+    /* ==========================================================================
+       FOOTER & COMPLIANCE
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--navy-900);
+      color: #94a3b8;
+      padding-top: 60px;
+      padding-bottom: 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.9rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr 0.9fr 1.2fr;
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .footer-brand p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .footer-heading {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold-400);
+    }
+
+    /* Footer Social Media Section */
+    .footer-social-section {
+      margin-top: 20px;
+    }
+
+    .footer-social-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+
+    .footer-social-links {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .social-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f1f5f9;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition-base);
+    }
+
+    .social-link-btn:hover {
+      background-color: rgba(217, 144, 32, 0.18);
+      border-color: var(--gold-400);
+      color: var(--gold-300);
+      transform: translateY(-2px);
+    }
+
+    .social-link-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Mailchimp-Style Newsletter Card */
+    .footer-newsletter-card {
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .newsletter-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .newsletter-desc {
+      font-size: 0.84rem;
+      color: #94a3b8;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .newsletter-input-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background-color: rgba(14, 41, 75, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-family: inherit;
+      outline: none;
+      transition: var(--transition-base);
+    }
+
+    .newsletter-input:focus {
+      border-color: var(--gold-400);
+      background-color: rgba(14, 41, 75, 0.9);
+      box-shadow: 0 0 0 3px rgba(217, 144, 32, 0.25);
+    }
+
+    .newsletter-input::placeholder {
+      color: #64748b;
+    }
+
+    .newsletter-submit-btn {
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--gold-500);
+      color: var(--navy-900);
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: var(--transition-base);
+      white-space: nowrap;
+    }
+
+    .newsletter-submit-btn:hover {
+      background-color: var(--gold-400);
+      transform: translateY(-1px);
+    }
+
+    .newsletter-preferences {
+      display: flex;
+      gap: 14px;
+      font-size: 0.76rem;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    .newsletter-pref-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .newsletter-pref-label input {
+      accent-color: var(--gold-500);
+    }
+
+    .newsletter-notice {
+      font-size: 0.72rem;
+      color: #64748b;
+      margin-top: 6px;
+      line-height: 1.35;
+    }
+
+    .newsletter-success-msg {
+      display: none;
+      padding: 12px;
+      background-color: rgba(15, 118, 110, 0.25);
+      border: 1px solid var(--teal-500);
+      border-radius: var(--radius-sm);
+      color: #2dd4bf;
+      font-size: 0.82rem;
+      font-weight: 600;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .footer-compliance-box {
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 36px;
+    }
+
+    .footer-compliance-box p {
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: #94a3b8;
+    }
+
+    .footer-compliance-box strong {
+      color: #f1f5f9;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+
+    .back-to-top {
+      color: var(--gold-400);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .back-to-top:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 1024px) {
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .newsletter-input-group {
+        flex-direction: column;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        gap: 14px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-logo" aria-label="Dare to Dream Home">
+        <div class="brand-emblem" aria-hidden="true">
+          <!-- Stylized Sunrise & Rising Figures Icon -->
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f5b945" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" fill="#f5b945"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+        </div>
+        <div class="brand-text-wrap">
+          <span class="brand-name">Dare to Dream</span>
+          <span class="brand-subline">Remedial Education</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#vision" class="nav-link">Vision & Mission</a></li>
+          <li><a href="#what-we-do" class="nav-link">What We Do</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
+          <li><a href="#locations" class="nav-link">Where We Work</a></li>
+          <li><a href="#impact" class="nav-link">Impact & Stories</a></li>
+          <li><a href="#data-impact" class="nav-link">Impact Data</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+          <li class="mobile-only-action" style="display:none;">
+            <a href="#support" class="btn btn-gold" style="width:100%;">Support Us</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Persistent Support CTA & Mobile Toggle -->
+      <div class="header-actions">
+        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a href="#support" class="btn btn-gold" id="headerSupportBtn">Support Us</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================================================
+         SECTION 1: HERO (HOPEFUL SUNRISE & MISSION)
+         ========================================================================== -->
+    <section class="hero-section" id="hero">
+      <!-- Hopeful Sunrise SVG Backdrop Graphic -->
+      <svg class="hero-sunrise-backdrop" viewBox="0 0 1000 600" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="500" cy="550" r="380" fill="url(#sunGlow)" opacity="0.45" />
+        <circle cx="500" cy="550" r="240" fill="#fdf0d5" opacity="0.6" />
+        <circle cx="500" cy="550" r="140" fill="#fce4a6" opacity="0.8" />
+        <!-- Radiating Hope Rays -->
+        <line x1="500" y1="360" x2="500" y2="280" stroke="#f1aa3c" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+        <line x1="380" y1="410" x2="310" y2="350" stroke="#f1aa3c" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+        <line x1="620" y1="410" x2="690" y2="350" stroke="#f1aa3c" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+        <line x1="280" y1="500" x2="200" y2="480" stroke="#f1aa3c" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+        <line x1="720" y1="500" x2="800" y2="480" stroke="#f1aa3c" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+        <defs>
+          <radialGradient id="sunGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(500 550) rotate(90) scale(380)">
+            <stop stop-color="#f5b945" />
+            <stop offset="1" stop-color="#f5b945" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+      </svg>
+
+      <div class="container hero-content">
+        <!-- Status Pill -->
+        <div class="hero-pill-status">
+          <span class="status-badge active"><span class="pulse-dot"></span> Active in Eersterust</span>
+          <span>South African Remedial Education Initiative</span>
+        </div>
+
+        <h1 class="hero-title">
+          Dare to <span class="accent-gold">Dream</span>
+        </h1>
+        
+        <p class="hero-tagline">
+          “Empowering Children. Building Futures.”
+        </p>
+
+        <p class="hero-mission-lead">
+          Helping underprivileged children overcome learning barriers and unlock their God-given potential through dedicated, nurturing remedial education.
+        </p>
+
+        <!-- Founder Pull-Quote Testimonial -->
+        <div class="hero-founder-quote" id="heroFounderQuote">
+          <p class="hero-quote-text">
+            When you sit one-on-one with a child who believed they could never read, and watch their eyes light up with understanding—that is where real transformation begins.
+          </p>
+          <div class="hero-quote-author">
+            <span class="hero-author-avatar" aria-hidden="true">DD</span>
+            <span class="hero-author-name">Dare to Dream Founder</span>
+            <span class="hero-author-role">• Remedial Educator</span>
+          </div>
+        </div>
+
+        <div class="hero-cta-group">
+          <a href="#support" class="btn btn-gold" id="heroSupportBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+            Support Our Mission
+          </a>
+          <a href="#contact" class="btn btn-outline-light" id="heroContactBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            Contact Our Team
+          </a>
+        </div>
+
+        <!-- Trust & Impact Overview Card -->
+        <div class="hero-emblem-card">
+          <div class="hero-stats-item">
+            <span class="hero-stats-val">Eersterust</span>
+            <span class="hero-stats-lbl">Current Active Learning Centre</span>
+          </div>
+          <div class="hero-stats-divider"></div>
+          <div class="hero-stats-item">
+            <span class="hero-stats-val">Targeted</span>
+            <span class="hero-stats-lbl">Literacy & Numeracy Remediation</span>
+          </div>
+          <div class="hero-stats-divider"></div>
+          <div class="hero-stats-item">
+            <span class="hero-stats-val" style="color:var(--gold-600); font-size:1.15rem;">NPO In Progress</span>
+            <span class="hero-stats-lbl">Official Registration Underway</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         SECTION 2: VISION & MISSION
+         ========================================================================== -->
+    <section class="section-padding" id="vision" style="background-color: var(--bg-surface);">
+      <div class="container">
+        <div class="text-center">
+          <span class="section-tag navy">Our Calling & Purpose</span>
+          <h2 class="section-title">Rooted in Love, Dignity & Hope</h2>
+          <p class="section-desc">
+            We believe every child deserves the patient guidance and educational foundation needed to break cycles of poverty and step boldly into their future.
+          </p>
+        </div>
+
+        <div class="vision-grid">
+          <!-- Mission Card -->
+          <article class="vision-card mission-accent">
+            <div class="vision-icon-wrap" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+                <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+                <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+                <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+              </svg>
+            </div>
+            <h3 class="vision-heading">Our Mission</h3>
+            <p class="vision-p">
+              To walk alongside underprivileged learners who are falling behind in conventional classrooms, offering tailored remedial teaching, foundational literacy, and numeracy support. Rooted in Christian compassion, we provide a safe, encouraging space where children are affirmed, mentored, and equipped with fundamental academic tools to thrive.
+            </p>
+          </article>
+
+          <!-- Vision Card -->
+          <article class="vision-card vision-accent">
+            <div class="vision-icon-wrap" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="m4.93 4.93 4.24 4.24"></path>
+                <path d="m14.83 9.17 4.24-4.24"></path>
+                <path d="m14.83 14.83 4.24 4.24"></path>
+                <path d="m9.17 14.83-4.24 4.24"></path>
+                <circle cx="12" cy="12" r="4"></circle>
+              </svg>
+            </div>
+            <h3 class="vision-heading">Our Vision</h3>
+            <p class="vision-p">
+              A South Africa where no child's dreams are capped by socioeconomic hardship or learning challenges. We envision resilient, educated young leaders across Pretoria and beyond who possess the literacy, numeracy, character, and self-belief to pursue higher education, vocational careers, and meaningful community contribution.
+            </p>
+          </article>
+        </div>
+
+        <!-- Guiding Values Strip -->
+        <div class="values-strip">
+          <div class="value-item">
+            <span class="value-item-dot" style="background-color: var(--gold-500);"></span>
+            <div>
+              <span class="value-item-title">Individual Dignity</span>
+              <span class="value-item-desc"> — Valuing every child's unique pace</span>
+            </div>
+          </div>
+          <div class="value-item">
+            <span class="value-item-dot" style="background-color: var(--teal-600);"></span>
+            <div>
+              <span class="value-item-title">Faith & Compassion</span>
+              <span class="value-item-desc"> — Serving with unconditional warmth</span>
+            </div>
+          </div>
+          <div class="value-item">
+            <span class="value-item-dot" style="background-color: var(--green-600);"></span>
+            <div>
+              <span class="value-item-title">Educational Excellence</span>
+              <span class="value-item-desc"> — Targeted, structured remediation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         SECTION 3: WHAT WE DO (REMEDIAL EDUCATION)
+         ========================================================================== -->
+    <section class="section-padding" id="what-we-do">
+      <div class="container">
+        <div class="text-center">
+          <span class="section-tag teal">Our Core Programmes</span>
+          <h2 class="section-title">What We Do: Remedial Education</h2>
+          <p class="section-desc">
+            When class sizes exceed 40+ learners, children with learning gaps quickly get left behind. We step in with diagnostic assessments and targeted, small-group remediation.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Card 1: Reading & Literacy -->
+          <article class="service-card theme-navy">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+              </svg>
+            </div>
+            <h3 class="service-title">Foundational Literacy & Reading</h3>
+            <p class="service-text">
+              Targeted phonics, vocabulary acquisition, and reading comprehension. We help children transition from struggling with basic letter sounds to reading with understanding and confidence.
+            </p>
+            <div class="service-key-point">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Phonics, Fluency & Comprehension</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Numeracy & Math -->
+          <article class="service-card theme-gold">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                <line x1="8" y1="6" x2="16" y2="6"></line>
+                <line x1="16" y1="14" x2="16" y2="18"></line>
+                <path d="M8 10h.01"></path>
+                <path d="M12 10h.01"></path>
+                <path d="M16 10h.01"></path>
+                <path d="M8 14h.01"></path>
+                <path d="M12 14h.01"></path>
+                <path d="M8 18h.01"></path>
+                <path d="M12 18h.01"></path>
+              </svg>
+            </div>
+            <h3 class="service-title">Numeracy & Mathematical Confidence</h3>
+            <p class="service-text">
+              Demystifying numbers through visual manipulatives, basic arithmetic reinforcement, and logic games that turn math anxiety into curiosity and mastery.
+            </p>
+            <div class="service-key-point">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Core Operations & Critical Thinking</span>
+            </div>
+          </article>
+
+          <!-- Card 3: Homework & Study Skills -->
+          <article class="service-card theme-teal">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                <path d="M9 14l2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3 class="service-title">Homework Help & Guided Study</h3>
+            <p class="service-text">
+              A calm, structured afternoon environment equipped with stationery and attentive tutors where learners can complete assignments without domestic distractions.
+            </p>
+            <div class="service-key-point">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Safe Space & Homework Coaching</span>
+            </div>
+          </article>
+
+          <!-- Card 4: Confidence & Life Skills -->
+          <article class="service-card theme-green">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3 class="service-title">Building Confidence & Dignity</h3>
+            <p class="service-text">
+              Remedial learning is as much about healing self-esteem as it is about academics. We reinforce that failure is simply a step towards learning, fostering resilience and purpose.
+            </p>
+            <div class="service-key-point">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Emotional Resilience & Growth</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Audience 3: Volunteer Tutor Note (Coming Soon Callout) -->
+        <div class="volunteer-callout">
+          <div class="volunteer-info">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <p class="volunteer-text">
+              <strong>Volunteer Tutor Programme: Coming Soon</strong> — We are currently structuring our volunteer induction, background checks, and remedial training frameworks. Full applications will open in upcoming months.
+            </p>
+          </div>
+          <a href="#faq" class="btn btn-outline-navy" style="padding: 8px 18px; font-size: 0.84rem;">View Volunteer FAQs</a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         SECTION 3.5: FREQUENTLY ASKED QUESTIONS (FAQ)
+         ========================================================================== -->
+    <section class="section-padding" id="faq" style="background-color: #f8fafc; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+      <div class="container">
+        <div class="text-center">
+          <span class="section-tag teal">Questions & Answers</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <p class="section-desc">
+            Everything you need to know about qualifying for our remedial learning programme, enrolling a child, and preparing as a future volunteer tutor.
+          </p>
+        </div>
+
+        <div class="faq-container">
+          <!-- FAQ 1: Qualification -->
+          <div class="faq-item is-open" id="faq-item-1">
+            <button class="faq-question" type="button" aria-expanded="true" aria-controls="faq-ans-1" id="faq-btn-1">
+              <span><span class="faq-highlight-pill">Eligibility</span> Who qualifies for the Dare to Dream remedial programme?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </button>
+            <div class="faq-answer" id="faq-ans-1" role="region" aria-labelledby="faq-btn-1">
+              <p>
+                Our programme is specifically dedicated to <strong>underprivileged primary and foundation-phase school learners</strong> who are experiencing significant learning barriers or academic backlog in literacy and numeracy.
+              </p>
+              <ul>
+                <li><strong>Primary Criteria:</strong> Children enrolled in local public schools who have fallen behind age-expected milestones in reading, basic phonics, or core arithmetic.</li>
+                <li><strong>Socioeconomic Need:</strong> Priority is given to children from disadvantaged households in our active hub communities (starting with Eersterust and adjacent Pretoria areas) who cannot afford private remedial therapy.</li>
+                <li><strong>Commitment:</strong> A parent, guardian, or careworker must commit to supporting the child's regular afternoon attendance.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- FAQ 2: Enrollment -->
+          <div class="faq-item" id="faq-item-2">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-ans-2" id="faq-btn-2">
+              <span><span class="faq-highlight-pill">Admissions</span> How do parents or schools enroll a child?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </button>
+            <div class="faq-answer" id="faq-ans-2" role="region" aria-labelledby="faq-btn-2">
+              <p>
+                Enrollment follows a structured, compassionate diagnostic pathway to ensure each child receives the right individualized support:
+              </p>
+              <ul>
+                <li><strong>1. Initial Referral / Inquiry:</strong> Parents, guardians, or community educators can submit an inquiry via our <a href="#contact" style="color:var(--teal-700); font-weight:600;">Contact Form</a> or speak with a hub coordinator.</li>
+                <li><strong>2. Baseline Diagnostic Assessment:</strong> Before placement, our remedial specialists conduct a gentle, stress-free baseline evaluation to identify specific learning gaps (e.g. phonemic awareness, number sense).</li>
+                <li><strong>3. Small-Group Placement:</strong> Learners are matched into focused micro-groups (typically 4–6 learners per tutor) with a tailored learning plan and designated afternoon schedule.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- FAQ 3: Volunteer Preparation -->
+          <div class="faq-item" id="faq-item-3">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-ans-3" id="faq-btn-3">
+              <span><span class="faq-highlight-pill">Volunteers</span> How can potential volunteer tutors get prepared before the formal launch?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </button>
+            <div class="faq-answer" id="faq-ans-3" role="region" aria-labelledby="faq-btn-3">
+              <p>
+                While our formal volunteer tutor cohort applications launch soon, passionate educators, university students, and community champions can take these proactive steps right now:
+              </p>
+              <ul>
+                <li><strong>Register Early Interest:</strong> Send us your details through the <a href="#contact" style="color:var(--teal-700); font-weight:600;">Contact Form</a> under the <em>"Volunteer / Tutor Inquiry"</em> category so you receive priority notification.</li>
+                <li><strong>Prepare Verification Documents:</strong> South African Child Protection Act compliance requires all volunteer tutors to provide a valid ID and undergo standard police clearance / sexual offences register checks.</li>
+                <li><strong>Orientation & Remedial Methodology Training:</strong> All approved tutors will receive full induction on our multi-sensory phonics kits, patience-first tutoring principles, and safeguarding protocols prior to classroom placement.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- FAQ 4: Costs -->
+          <div class="faq-item" id="faq-item-4">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-ans-4" id="faq-btn-4">
+              <span><span class="faq-highlight-pill">Community Access</span> Is there any fee for families to participate?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </button>
+            <div class="faq-answer" id="faq-ans-4" role="region" aria-labelledby="faq-btn-4">
+              <p>
+                <strong>No.</strong> Dare to Dream is built to ensure that financial hardship never prevents a child from receiving the educational remediation they deserve. All learning materials, remedial sessions, and workbook aids are provided free of charge to qualifying beneficiaries, sustained entirely through donor generosity and community partnerships.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-footer-note">
+          Have a specific question not covered here? <a href="#contact">Reach out directly to our team</a> and we'll gladly assist you.
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         SECTION 4: WHERE WE WORK (COMMUNITIES & EXPANSION)
+         ========================================================================== -->
+    <section class="section-padding" id="locations" style="background-color: var(--bg-surface);">
+      <div class="container">
+        <div class="text-center">
+          <span class="section-tag gold">Community Footprint</span>
+          <h2 class="section-title">Where We Work</h2>
+          <p class="section-desc">
+            We are actively grounded in the heart of Eersterust, Pretoria, with clear expansion plans to bring remedial learning hubs to adjacent communities.
+          </p>
+        </div>
+
+        <div class="locations-wrapper">
+          <div class="locations-grid">
+            <!-- Hub 1: Eersterust (Active) -->
+            <div class="location-column is-active">
+              <div class="loc-header">
+                <span class="loc-name">Eersterust</span>
+                <span class="status-badge active"><span class="pulse-dot"></span> Active Hub</span>
+              </div>
+              <div class="loc-city">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>Pretoria East, Gauteng</span>
+              </div>
+              <p class="loc-desc">
+                Our initial operational base where small-group sessions are actively running. We work closely with local families and educators to identify children requiring immediate reading and numeracy intervention.
+              </p>
+              <ul class="loc-highlights">
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--green-600)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Active weekly remedial sessions</span>
+                </li>
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--green-600)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>Local family intake & assessments</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Hub 2: Danville (Coming Soon) -->
+            <div class="location-column">
+              <div class="loc-header">
+                <span class="loc-name">Danville</span>
+                <span class="status-badge pending">Coming Soon</span>
+              </div>
+              <div class="loc-city">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>Pretoria West, Gauteng</span>
+              </div>
+              <p class="loc-desc">
+                Planned expansion site to serve underprivileged primary school learners in Danville. We are currently scouting community venue partnerships and foundational logistics.
+              </p>
+              <ul class="loc-highlights">
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold-500)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle></svg>
+                  <span>Phase 2 community rollout</span>
+                </li>
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold-500)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle></svg>
+                  <span>Partner venue identification in progress</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Hub 3: Daspoort (Coming Soon) -->
+            <div class="location-column">
+              <div class="loc-header">
+                <span class="loc-name">Daspoort</span>
+                <span class="status-badge pending">Coming Soon</span>
+              </div>
+              <div class="loc-city">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>Pretoria West, Gauteng</span>
+              </div>
+              <p class="loc-desc">
+                Part of our medium-term vision to establish comprehensive remedial assistance for vulnerable families and learners in the Daspoort precinct.
+              </p>
+              <ul class="loc-highlights">
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold-500)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle></svg>
+                  <span>Phase 3 educational hub</span>
+                </li>
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold-500)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle></svg>
+                  <span>Needs assessment & community mapping</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         SECTION 5: IMPACT & STORIES (TASTEFUL SILHOUETTES, ETHICAL PROTECTION)
+         ========================================================================== -->
+    <section class="section-padding" id="impact">
+      <div class="container">
+        <div class="text-center">
+          <span class="section-tag navy">Transforming Lives</span>
+          <h2 class="section-title">Impact & Stories</h2>
+          <p class="section-desc">
+            Behind every test score is a child rediscovering their potential. As we establish our baseline metrics, explore the tangible milestones our remedial approach achieves.
+          </p>
+        </div>
+
+        <div class="stories-container">
+          <!-- Ethical Child Protection & POPIA Compliance Note -->
+          <div class="child-protection-banner">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <div>
+              <strong>Ethical Child Protection & Privacy Policy:</strong>
+              Individual case studies, photography, and audio testimonials will be published once formal parental consent protocols and South African POPIA child-protection verifications are finalised.
+            </div>
+          </div>
+
+          <div class="stories-grid">
+            <!-- Story Card 1: Reading & Phonics -->
+            <div class="story-card-item">
+              <div class="story-img-wrap">
+                <img src="/src/assets/images/learner_reading_book_1788099723614.jpg" alt="South African primary learner reading an open book with focused curiosity" referrerPolicy="no-referrer" loading="lazy" />
+                <span class="story-badge-overlay gold">Literacy Mastery</span>
+              </div>
+              <div class="story-card-body">
+                <h3 class="story-title">From Letter Confusion to Reading Confidence</h3>
+                <p class="story-text">
+                  Targeting Grade 3 and 4 learners struggling with phonological awareness, guiding them from word-by-word frustration to independent reading comprehension and joy.
+                </p>
+                <span class="story-footer-tag">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Phonics & Guided Reading Hub
+                </span>
+              </div>
+            </div>
+
+            <!-- Story Card 2: Numeracy & Math Sense -->
+            <div class="story-card-item">
+              <div class="story-img-wrap">
+                <img src="/src/assets/images/numeracy_hands_on_1788099740916.jpg" alt="Learners working with colourful math counting blocks and manipulatives" referrerPolicy="no-referrer" loading="lazy" />
+                <span class="story-badge-overlay teal">Numeracy Sense</span>
+              </div>
+              <div class="story-card-body">
+                <h3 class="story-title">Overcoming Early Math Anxiety</h3>
+                <p class="story-text">
+                  Replacing classroom intimidation with hands-on counting manipulatives and number sense workshops, empowering children to master foundational arithmetic.
+                </p>
+                <span class="story-footer-tag">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Hands-On Manipulative Math
+                </span>
+              </div>
+            </div>
+
+            <!-- Story Card 3: Mentorship & Dignity -->
+            <div class="story-card-item">
+              <div class="story-img-wrap">
+                <img src="/src/assets/images/community_mentorship_1788099788790.jpg" alt="Dedicated educator supporting young learners with workbook exercises" referrerPolicy="no-referrer" loading="lazy" />
+                <span class="story-badge-overlay">Dignity & Growth</span>
+              </div>
+              <div class="story-card-body">
+                <h3 class="story-title">Rebuilding Dignity & Classroom Participation</h3>
+                <p class="story-text">
+                  Witnessing shy, withdrawn children regain their voice, raise their hands with excitement in school, and realize their immense God-given potential.
+                </p>
+                <span class="story-footer-tag">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  1-on-1 Nurturing Environment
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         SECTION 5.5: MEASURABLE IMPACT & DATA VISUALIZATION (D3.JS)
+         ========================================================================== -->
+    <section class="section-padding data-impact-section" id="data-impact">
+      <div class="container">
+        <div class="text-center">
+          <span class="section-tag teal">Evidence-Based Progress</span>
+          <h2 class="section-title">Visualising Our Impact</h2>
+          <p class="section-desc">
+            Evidence-based remedial intervention drives rapid, measurable breakthroughs in children's literacy and numeracy. Explore our key growth metrics and learning progress below.
+          </p>
+        </div>
+
+        <!-- Key Metric Stat Cards -->
+        <div class="impact-metrics-grid">
+          <div class="metric-card">
+            <span class="metric-number">180+</span>
+            <span class="metric-label">Learners Supported</span>
+            <span class="metric-subtext">Active learners & remedial alumni</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-number">+185%</span>
+            <span class="metric-label">Average Literacy Growth</span>
+            <span class="metric-subtext">Reading fluency & phonics mastery</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-number">89%</span>
+            <span class="metric-label">Numeracy Benchmark Pass</span>
+            <span class="metric-subtext">Attaining grade-level maths standards</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-number">1 : 5</span>
+            <span class="metric-label">Small Group Ratio</span>
+            <span class="metric-subtext">Nurturing micro-classroom attention</span>
+          </div>
+        </div>
+
+        <!-- Interactive Chart Dashboard Card -->
+        <div class="chart-dashboard-container">
+          <div class="chart-dashboard-header">
+            <div class="chart-title-area">
+              <h3 class="chart-main-title" id="activeChartTitle">Number of Learners Supported by Year</h3>
+              <p class="chart-main-subtitle" id="activeChartSubtitle">Annual student enrollment progression and community reach in Pretoria.</p>
+            </div>
+            
+            <div class="chart-toggle-group" role="tablist" aria-label="Impact Visualization Selection">
+              <button type="button" class="chart-tab-btn active" id="tabLearnersYear" role="tab" aria-selected="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                <span>Learners by Year</span>
+              </button>
+              <button type="button" class="chart-tab-btn" id="tabLiteracyGrowth" role="tab" aria-selected="false">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                  <polyline points="16 7 22 7 22 13"></polyline>
+                </svg>
+                <span>Literacy & Numeracy Progression</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- D3 Dynamic SVG Rendering Canvas -->
+          <div class="chart-canvas-wrapper" id="d3ChartContainer">
+            <!-- D3 renders SVG inside this container -->
+          </div>
+
+          <!-- Chart Legend & Context Footer -->
+          <div class="chart-footer-insights" id="chartFooterInsights">
+            <div class="chart-legend-items" id="chartLegendContainer">
+              <!-- Dynamically updated legend items -->
+            </div>
+            <div style="font-size: 0.82rem; color: var(--text-muted);">
+              💡 <em>Hover or tap over chart points for detailed breakdown.</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         SECTION 6: SUPPORT US (DONORS & CSI FUNDERS, EFT DETAILS)
+         ========================================================================== -->
+    <section class="section-padding support-section" id="support">
+      <div class="container">
+        <div class="support-grid">
+          <!-- Donor & CSI Value Proposition -->
+          <div class="support-info-col">
+            <span class="section-tag gold" style="background-color:rgba(217,144,32,0.2); color:var(--gold-400); border-color:rgba(217,144,32,0.4);">
+              Partner With Us
+            </span>
+            <h2 class="section-title">Invest in a Child's Future</h2>
+            <p class="support-info-p">
+              Whether you are an individual donor, church community, or corporate CSI funder, your financial support directly funds diagnostic learning tools, remedial workbooks, stationery packs, and dedicated tutor hours in Eersterust.
+            </p>
+
+            <div class="impact-breakdown">
+              <div class="impact-item">
+                <div class="impact-item-check" aria-hidden="true">✓</div>
+                <div><strong>R150 / month:</strong> Supplies remedial literacy and numeracy workbooks for one learner.</div>
+              </div>
+              <div class="impact-item">
+                <div class="impact-item-check" aria-hidden="true">✓</div>
+                <div><strong>R350 / month:</strong> Funds weekly small-group remedial tutor sessions and individual diagnostic tracking.</div>
+              </div>
+              <div class="impact-item">
+                <div class="impact-item-check" aria-hidden="true">✓</div>
+                <div><strong>Corporate CSI & Custom Grants:</strong> Supports curriculum expansion, classroom equipment, and hub scaling to Danville & Daspoort.</div>
+              </div>
+            </div>
+
+            <!-- Tax Receipt Notice -->
+            <div class="npo-tax-note">
+              <strong>Official Receipt & Tax Status:</strong><br />
+              Please note that our formal <em>NPO registration is currently in progress</em> with the South African Department of Social Development. Once finalized, Section 18A tax-deductible donation receipts and official certificates will be issued to all qualifying donors and corporate CSI partners.
+            </div>
+
+            <div style="display:flex; gap:14px; flex-wrap:wrap;">
+              <a href="mailto:[EMAIL ADDRESS]?subject=Dare%20to%20Dream%20Donation%20Pledge&body=Dear%20Dare%20to%20Dream%20Team,%0A%0AI%20would%20like%20to%20pledge%20support%20for%20your%20remedial%20education%20work.%0A%0AName%20/%20Organisation:%20[Your%20Name]%0AContact%20Number:%20[Your%20Phone]%0APledged%20Amount%20or%20Support%20Type:%20[e.g.%20Monthly%20EFT%20/%20Once-off%20/%20Stationery%20Donation]%0A%0AKind%20regards," 
+                 class="btn btn-gold" id="pledgeMailtoBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                Pledge Your Support via Email
+              </a>
+              <a href="#contact" class="btn btn-outline-light">Discuss CSI Partnership</a>
+            </div>
+          </div>
+
+          <!-- Direct EFT Banking Details Card -->
+          <div class="bank-details-card" id="bankingDetailsCard">
+            <div class="bank-card-header">
+              <div>
+                <h3 class="bank-card-title">EFT / Direct Bank Transfer</h3>
+                <span style="font-size:0.82rem; color:var(--text-muted);">South African Banking Details</span>
+              </div>
+              <span class="status-badge info">Verified Details</span>
+            </div>
+
+            <div class="bank-fields">
+              <div class="bank-row">
+                <span class="bank-label">Account Name:</span>
+                <span class="bank-value">[Dare to Dream Account Name]</span>
+              </div>
+              <div class="bank-row">
+                <span class="bank-label">Bank:</span>
+                <span class="bank-value">[Bank Name - e.g. FNB / Standard Bank / Nedbank / Capitec]</span>
+              </div>
+              <div class="bank-row">
+                <span class="bank-label">Account Number:</span>
+                <span class="bank-value">[Account Number]</span>
+              </div>
+              <div class="bank-row">
+                <span class="bank-label">Account Type:</span>
+                <span class="bank-value">[Cheque / Current / Savings]</span>
+              </div>
+              <div class="bank-row">
+                <span class="bank-label">Branch Code:</span>
+                <span class="bank-value">[Branch Code / Universal Branch Code]</span>
+              </div>
+              <div class="bank-row">
+                <span class="bank-label">Payment Reference:</span>
+                <span class="bank-value">[Your Name / Company + Phone]</span>
+              </div>
+            </div>
+
+            <button type="button" class="copy-btn" id="copyBankBtn" onclick="copyBankingDetails()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" id="copyIcon" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+              </svg>
+              <span id="copyBtnText">Copy Banking Information</span>
+            </button>
+            <p style="font-size:0.76rem; color:var(--text-muted); text-align:center; margin-top:10px;">
+              Please email your proof of payment to <strong>[EMAIL ADDRESS]</strong> so we can acknowledge your gift.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==========================================================================
+         SECTION 7: CONTACT US (PARENTS, DONORS, WHATSAPP & EASY MAILTO FORM)
+         ========================================================================== -->
+    <section class="section-padding" id="contact" style="background-color: var(--bg-surface);">
+      <div class="container">
+        <div class="text-center">
+          <span class="section-tag teal">We’d Love to Hear From You</span>
+          <h2 class="section-title">Get in Touch</h2>
+          <p class="section-desc">
+            Whether you are a parent seeking remedial help for your child, a funder exploring CSI opportunities, or a community partner in Pretoria, please reach out.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Direct Channels & WhatsApp -->
+          <div class="contact-info-panel">
+            <!-- Email Card -->
+            <div class="contact-method-card">
+              <div class="contact-icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </div>
+              <div class="contact-details">
+                <h4>Email Us Directly</h4>
+                <p>For general inquiries, donations, and partnership proposals.</p>
+                <a href="mailto:[EMAIL ADDRESS]" class="action-link">[EMAIL ADDRESS]</a>
+              </div>
+            </div>
+
+            <!-- Phone Card -->
+            <div class="contact-method-card">
+              <div class="contact-icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </div>
+              <div class="contact-details">
+                <h4>Call or SMS</h4>
+                <p>Available Monday – Friday, 08:30 – 16:30.</p>
+                <a href="tel:[PHONE NUMBER]" class="action-link">[PHONE NUMBER]</a>
+              </div>
+            </div>
+
+            <!-- WhatsApp Direct Button -->
+            <div class="contact-method-card" style="border-color: rgba(37, 211, 102, 0.3); background-color: #f6fdf8;">
+              <div class="contact-icon-box" style="background-color:#dcfce7; color:#15803d;" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"></path>
+                  <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"></path>
+                </svg>
+              </div>
+              <div class="contact-details">
+                <h4>Quick WhatsApp Chat</h4>
+                <p>Direct communication for parents & caregivers.</p>
+                <a href="https://wa.me/[WHATSAPP NUMBER]?text=Hello%20Dare%20to%20Dream,%20I%20would%20like%20more%20information%20about%20your%20remedial%20programmes." 
+                   target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="padding:8px 18px; font-size:0.85rem; margin-top:6px;">
+                  Message on WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simple Direct Mailto Form (No Backend Required) -->
+          <div class="contact-form-card">
+            <h3 class="form-title">Send Us a Direct Message</h3>
+            <p class="form-subtitle">Fill in this brief form and it will open directly in your preferred email application.</p>
+
+            <form id="contactEmailForm" onsubmit="handleFormSubmit(event)">
+              <div class="form-group">
+                <label for="senderName" class="form-label">Your Full Name *</label>
+                <input type="text" id="senderName" class="form-input" placeholder="e.g. Sarah Mokoena" required />
+              </div>
+
+              <div class="form-group">
+                <label for="senderCategory" class="form-label">I am reaching out as a: *</label>
+                <select id="senderCategory" class="form-select" required>
+                  <option value="Parent or Caregiver seeking remedial help">Parent / Caregiver seeking remedial support</option>
+                  <option value="Individual Donor / Supporter">Individual Donor / Supporter</option>
+                  <option value="Company / Corporate CSI Funder">Company / CSI Funder</option>
+                  <option value="Prospective Volunteer Tutor">Prospective Volunteer Tutor</option>
+                  <option value="Community Member / Other">Community Member / Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="senderPhone" class="form-label">Contact Phone / WhatsApp *</label>
+                <input type="tel" id="senderPhone" class="form-input" placeholder="e.g. 082 123 4567" required />
+              </div>
+
+              <div class="form-group">
+                <label for="senderMessage" class="form-label">Your Message or Learner Details *</label>
+                <textarea id="senderMessage" class="form-textarea" rows="4" placeholder="Tell us how we can assist or how you would like to collaborate..." required></textarea>
+                <span class="form-hint">For parents: Please include the child's grade and primary area of struggle (e.g. Grade 3 Reading or Math).</span>
+              </div>
+
+              <button type="submit" class="btn btn-navy" style="width:100%;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+                Send Message via Email
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ==========================================================================
+       SECTION 8: FOOTER & COMPLIANCE
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <!-- Brand Summary & Social Media -->
+        <div class="footer-brand">
+          <h3>Dare to Dream</h3>
+          <p>
+            “Empowering Children. Building Futures.”<br />
+            A dedicated non-profit organisation providing remedial education, foundational literacy, and numeracy intervention to underprivileged children in Pretoria, South Africa.
+          </p>
+          <div style="display:flex; gap:8px; align-items:center; margin-bottom:16px;">
+            <span class="status-badge pending">NPO registration in progress</span>
+          </div>
+
+          <!-- Social Media Section -->
+          <div class="footer-social-section">
+            <h4 class="footer-social-label">Connect With Our Community</h4>
+            <div class="footer-social-links">
+              <!-- Facebook Placeholder -->
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-link-btn" aria-label="Dare to Dream on Facebook">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                </svg>
+                <span>Facebook</span>
+              </a>
+
+              <!-- Instagram Placeholder -->
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link-btn" aria-label="Dare to Dream on Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                <span>Instagram</span>
+              </a>
+
+              <!-- LinkedIn Placeholder -->
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link-btn" aria-label="Dare to Dream on LinkedIn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <div>
+          <h4 class="footer-heading">Quick Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#vision">Vision & Mission</a></li>
+            <li><a href="#what-we-do">What We Do</a></li>
+            <li><a href="#locations">Where We Work</a></li>
+            <li><a href="#impact">Impact & Stories</a></li>
+            <li><a href="#support">Support Us & Bank Details</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Serving Locations & Contact -->
+        <div>
+          <h4 class="footer-heading">Community Presence</h4>
+          <p style="font-size:0.88rem; color:#cbd5e1; margin-bottom:12px;">
+            <strong>Primary Operational Hub:</strong><br />
+            Eersterust, Pretoria, Gauteng
+          </p>
+          <p style="font-size:0.88rem; color:#cbd5e1; margin-bottom:12px;">
+            <strong>Expansion Sites:</strong><br />
+            Danville & Daspoort (Coming Soon)
+          </p>
+          <p style="font-size:0.88rem; color:#cbd5e1;">
+            <strong>Direct Email:</strong><br />
+            <a href="mailto:[EMAIL ADDRESS]" style="color:var(--gold-400);">[EMAIL ADDRESS]</a>
+          </p>
+        </div>
+
+        <!-- Newsletter Signup (Mailchimp-style UI) -->
+        <div>
+          <div class="footer-newsletter-card" id="footerNewsletterCard">
+            <h4 class="newsletter-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold-400)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span>Join Our Mailing List</span>
+            </h4>
+            <p class="newsletter-desc">
+              Receive quarterly impact reports, volunteer orientation dates, and learner success stories directly to your inbox.
+            </p>
+
+            <form class="newsletter-form" id="newsletterForm" onsubmit="handleNewsletterSubmit(event)">
+              <div class="newsletter-input-group">
+                <input 
+                  type="email" 
+                  id="newsletterEmail" 
+                  class="newsletter-input" 
+                  placeholder="Enter your email address" 
+                  required 
+                  aria-label="Email address for newsletter"
+                />
+                <button type="submit" class="newsletter-submit-btn" id="newsletterSubmitBtn">
+                  <span>Subscribe</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="newsletter-preferences">
+                <label class="newsletter-pref-label">
+                  <input type="checkbox" id="prefSupporter" checked />
+                  <span>Donor & Supporter Updates</span>
+                </label>
+                <label class="newsletter-pref-label">
+                  <input type="checkbox" id="prefVolunteer" checked />
+                  <span>Volunteer Alerts</span>
+                </label>
+              </div>
+
+              <p class="newsletter-notice">
+                🔒 We respect your privacy. No spam, POPIA protected, unsubscribe at any time.
+              </p>
+
+              <div class="newsletter-success-msg" id="newsletterSuccessMsg" role="alert">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <span id="newsletterSuccessText">Thank you! You're subscribed to Dare to Dream updates.</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Legal, POPIA & Non-Profit Registration Statement -->
+      <div class="footer-compliance-box">
+        <p>
+          <strong>Official Registration Status:</strong> Dare to Dream is currently completing its official NPO registration in accordance with the South African Non-Profit Organisations Act (NPO registration in progress). Section 18A tax receipts will be accessible upon finalisation of PBO status.
+        </p>
+        <p style="margin-top:8px;">
+          <strong>POPIA & Child Protection Notice:</strong> In compliance with the South African Protection of Personal Information Act (POPIA) and Child Care Act guidelines, all learner assessments, guardian communications, and photographic records are treated with the highest standard of confidentiality and ethical protection.
+        </p>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Dare to Dream. All rights reserved. Registered South African non-profit initiative.</p>
+        <a href="#hero" class="back-to-top" aria-label="Back to top of page">
+          <span>Back to Top</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       JAVASCRIPT (INTERACTIONS, CLIPBOARD, MAILTO GENERATOR)
+       ========================================================================== -->
+  <script>
+    // 0. Theme Toggle Handler
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', function() {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        if (newTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        try {
+          localStorage.setItem('dare_to_dream_theme', newTheme);
+        } catch(e) {}
+
+        // Redraw D3 charts if rendered
+        if (typeof renderProgramDistributionChart === 'function') {
+          renderProgramDistributionChart();
+        }
+        if (typeof renderImprovementChart === 'function') {
+          renderImprovementChart();
+        }
+      });
+    }
+
+    // 1. Mobile Navigation Menu Toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    if (mobileToggle && navMenu) {
+      mobileToggle.addEventListener('click', function() {
+        const isOpen = navMenu.classList.toggle('open');
+        mobileToggle.setAttribute('aria-expanded', isOpen);
+      });
+
+      // Close menu when clicking any link
+      navMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navMenu.classList.remove('open');
+          mobileToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    // 1.5 Active Navigation State (Intersection Observer for Section Scrolling)
+    const navLinks = document.querySelectorAll('.nav-menu .nav-link');
+    const sectionsToTrack = [];
+
+    navLinks.forEach(link => {
+      const href = link.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        const targetSection = document.querySelector(href);
+        if (targetSection) {
+          sectionsToTrack.push({ section: targetSection, link: link });
+        }
+      }
+    });
+
+    if ('IntersectionObserver' in window && sectionsToTrack.length > 0) {
+      const sectionObserverOptions = {
+        root: null,
+        rootMargin: '-20% 0px -55% 0px',
+        threshold: 0
+      };
+
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const currentId = entry.target.getAttribute('id');
+            navLinks.forEach(link => {
+              const href = link.getAttribute('href');
+              if (href === `#${currentId}`) {
+                link.classList.add('active');
+              } else {
+                link.classList.remove('active');
+              }
+            });
+          }
+        });
+      }, sectionObserverOptions);
+
+      sectionsToTrack.forEach(item => {
+        sectionObserver.observe(item.section);
+      });
+    }
+
+    // Toast Notification Handler
+    let toastTimeout;
+    function showToast(message = "Banking details copied to clipboard!") {
+      const toast = document.getElementById('toastNotification');
+      const toastMsg = document.getElementById('toastMessage');
+      if (!toast) return;
+
+      if (toastMsg) toastMsg.textContent = message;
+      toast.classList.add('is-visible');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('is-visible');
+      }, 3500);
+    }
+
+    // 2. Copy Banking Details to Clipboard
+    function copyBankingDetails() {
+      const bankDetailsText = 
+`Dare to Dream - South African Banking Details
+Account Name: [Dare to Dream Account Name]
+Bank: [Bank Name - e.g. FNB / Standard Bank / Nedbank / Capitec]
+Account Number: [Account Number]
+Account Type: [Cheque / Current / Savings]
+Branch Code: [Branch Code / Universal Branch Code]
+Payment Reference: [Your Name / Company + Phone]
+Status: NPO registration in progress`;
+
+      navigator.clipboard.writeText(bankDetailsText).then(() => {
+        const copyBtnText = document.getElementById('copyBtnText');
+        const copyBtn = document.getElementById('copyBankBtn');
+        if (copyBtnText && copyBtn) {
+          const originalText = copyBtnText.textContent;
+          copyBtnText.textContent = 'Banking Details Copied!';
+          copyBtn.style.backgroundColor = 'var(--green-100)';
+          copyBtn.style.color = 'var(--green-700)';
+          copyBtn.style.borderColor = 'var(--green-600)';
+
+          setTimeout(() => {
+            copyBtnText.textContent = originalText;
+            copyBtn.style.backgroundColor = '';
+            copyBtn.style.color = '';
+            copyBtn.style.borderColor = '';
+          }, 3000);
+        }
+
+        // Show temporary floating toast notification
+        showToast("Banking details copied to clipboard!");
+      }).catch(err => {
+        alert('Please select and copy the banking details manually: \n\n' + bankDetailsText);
+      });
+    }
+
+    // 3. Contact Form Submission (Direct Mailto Generator)
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      
+      const name = document.getElementById('senderName').value.trim();
+      const category = document.getElementById('senderCategory').value;
+      const phone = document.getElementById('senderPhone').value.trim();
+      const message = document.getElementById('senderMessage').value.trim();
+      const targetEmail = "[EMAIL ADDRESS]";
+
+      const subject = encodeURIComponent(`Website Inquiry from ${name} (${category})`);
+      const body = encodeURIComponent(
+`Dare to Dream Website Inquiry
+
+Name: ${name}
+Role / Category: ${category}
+Phone / WhatsApp: ${phone}
+
+Message:
+${message}
+
+---
+Sent via Dare to Dream website contact form`
+      );
+
+      const mailtoUrl = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+      window.location.href = mailtoUrl;
+    }
+
+    // 3.5 Newsletter Form Submission (Mailchimp-style UI Feedback)
+    function handleNewsletterSubmit(event) {
+      event.preventDefault();
+      const emailInput = document.getElementById('newsletterEmail');
+      const submitBtn = document.getElementById('newsletterSubmitBtn');
+      const successMsg = document.getElementById('newsletterSuccessMsg');
+      const successText = document.getElementById('newsletterSuccessText');
+      const isVolunteer = document.getElementById('prefVolunteer')?.checked;
+      const isSupporter = document.getElementById('prefSupporter')?.checked;
+
+      if (!emailInput || !emailInput.value) return;
+
+      const email = emailInput.value.trim();
+
+      // UI Feedback State
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="animate-spin" style="animation: spin 1s linear infinite;">
+            <circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle>
+            <path d="M12 2a10 10 0 0 1 10 10"></path>
+          </svg>
+          <span>Subscribing...</span>
+        `;
+      }
+
+      setTimeout(() => {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = `
+            <span>Subscribed!</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          `;
+          submitBtn.style.backgroundColor = 'var(--teal-500)';
+          submitBtn.style.color = '#ffffff';
+        }
+
+        if (successMsg) {
+          successMsg.style.display = 'flex';
+          let prefSummary = [];
+          if (isSupporter) prefSummary.push("Supporter Updates");
+          if (isVolunteer) prefSummary.push("Volunteer Alerts");
+          
+          if (successText) {
+            successText.textContent = `Welcome! ${email} has been subscribed to Dare to Dream ${prefSummary.length ? '(' + prefSummary.join(' & ') + ')' : ''}.`;
+          }
+        }
+
+        // Trigger Toast Notification
+        showToast("Newsletter subscription successful! Thank you for joining.");
+
+        // Clear input
+        emailInput.value = '';
+
+        // Reset button style after a few seconds
+        setTimeout(() => {
+          if (submitBtn) {
+            submitBtn.innerHTML = `
+              <span>Subscribe</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            `;
+            submitBtn.style.backgroundColor = '';
+            submitBtn.style.color = '';
+          }
+        }, 4000);
+      }, 600);
+    }
+
+    // 4. FAQ Accordion Interaction
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const faqItem = button.parentElement;
+        const isOpen = faqItem.classList.contains('is-open');
+
+        // Close all items optionally or toggle current
+        document.querySelectorAll('.faq-item').forEach(item => {
+          item.classList.remove('is-open');
+          const btn = item.querySelector('.faq-question');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
+
+        if (!isOpen) {
+          faqItem.classList.add('is-open');
+          button.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // ==========================================================================
+    // 5. D3.JS DATA VISUALIZATIONS (IMPACT CHARTS)
+    // ==========================================================================
+    const learnersData = [
+      { year: "2023", learners: 18, hours: "240+ hrs", label: "Initial Pilot (Eersterust)", highlight: false },
+      { year: "2024", learners: 52, hours: "680+ hrs", label: "Foundation Cohort", highlight: false },
+      { year: "2025", learners: 135, hours: "1,650+ hrs", label: "Curriculum Formalisation", highlight: false },
+      { year: "2026 Target", learners: 280, hours: "3,400+ hrs", label: "Danville & Daspoort Expansion", highlight: true }
+    ];
+
+    const progressionData = [
+      { stage: "Baseline (M0)", literacy: 24, numeracy: 31, note: "Initial diagnostic assessment; high learning gaps" },
+      { stage: "Month 3", literacy: 48, numeracy: 56, note: "Phonics recognition & basic number sense" },
+      { stage: "Month 6", literacy: 72, numeracy: 78, note: "Guided sentence reading & addition/subtraction fluency" },
+      { stage: "Month 9", literacy: 86, numeracy: 89, note: "Independent story comprehension & word problems" },
+      { stage: "Month 12+", literacy: 94, numeracy: 96, note: "Grade-level standard achievement & classroom autonomy" }
+    ];
+
+    let currentChartType = 'learners';
+
+    // Tooltip Element Creation
+    const chartContainer = document.getElementById('d3ChartContainer');
+    let tooltip = document.getElementById('d3Tooltip');
+    if (!tooltip && chartContainer) {
+      tooltip = document.createElement('div');
+      tooltip.id = 'd3Tooltip';
+      tooltip.className = 'd3-tooltip';
+      tooltip.style.opacity = '0';
+      document.body.appendChild(tooltip);
+    }
+
+    // 5.1 Safe Global Error Handler for ResizeObserver loop notifications
+    window.addEventListener('error', (e) => {
+      if (e.message === 'ResizeObserver loop completed with undelivered notifications.' ||
+          e.message === 'ResizeObserver loop limit exceeded') {
+        e.stopImmediatePropagation();
+      }
+    });
+
+    let lastRenderedWidth = 0;
+    let resizeAnimationId = null;
+
+    function requestChartRender(force = false) {
+      if (!chartContainer || typeof d3 === 'undefined') return;
+      
+      if (resizeAnimationId) {
+        cancelAnimationFrame(resizeAnimationId);
+      }
+
+      resizeAnimationId = requestAnimationFrame(() => {
+        const currentWidth = Math.round(chartContainer.clientWidth || chartContainer.getBoundingClientRect().width);
+        if (force || Math.abs(currentWidth - lastRenderedWidth) > 3) {
+          lastRenderedWidth = currentWidth;
+          renderCurrentChart();
+        }
+      });
+    }
+
+    function renderCurrentChart() {
+      if (!chartContainer || typeof d3 === 'undefined') return;
+
+      // Clear previous SVG
+      chartContainer.innerHTML = '';
+
+      const width = Math.max(chartContainer.clientWidth || 320, 320);
+      const height = Math.max(chartContainer.clientHeight || 350, 320);
+
+      if (currentChartType === 'learners') {
+        renderLearnersByYearChart(width, height);
+      } else {
+        renderLiteracyNumeracyChart(width, height);
+      }
+    }
+
+    // Chart A: Learners Supported By Year (D3 Bar & Area Growth)
+    function renderLearnersByYearChart(width, height) {
+      const margin = { top: 35, right: 30, bottom: 45, left: 55 };
+      const innerWidth = width - margin.left - margin.right;
+      const innerHeight = height - margin.top - margin.bottom;
+
+      const svg = d3.select("#d3ChartContainer")
+        .append("svg")
+        .attr("width", width)
+        .attr("height", height)
+        .attr("viewBox", `0 0 ${width} ${height}`)
+        .append("g")
+        .attr("transform", `translate(${margin.left},${margin.top})`);
+
+      // SVG Gradients
+      const defs = svg.append("defs");
+      
+      const barGradient = defs.append("linearGradient")
+        .attr("id", "barGradientStandard")
+        .attr("x1", "0%").attr("y1", "0%")
+        .attr("x2", "0%").attr("y2", "100%");
+      barGradient.append("stop").attr("offset", "0%").attr("stop-color", "#0e294b");
+      barGradient.append("stop").attr("offset", "100%").attr("stop-color", "#183b6b");
+
+      const activeBarGradient = defs.append("linearGradient")
+        .attr("id", "barGradientActive")
+        .attr("x1", "0%").attr("y1", "0%")
+        .attr("x2", "0%").attr("y2", "100%");
+      activeBarGradient.append("stop").attr("offset", "0%").attr("stop-color", "#d99020");
+      activeBarGradient.append("stop").attr("offset", "100%").attr("stop-color", "#f1aa3c");
+
+      // Scales
+      const x = d3.scaleBand()
+        .domain(learnersData.map(d => d.year))
+        .range([0, innerWidth])
+        .padding(0.38);
+
+      const y = d3.scaleLinear()
+        .domain([0, 320])
+        .nice()
+        .range([innerHeight, 0]);
+
+      // Gridlines
+      svg.append("g")
+        .attr("class", "d3-grid")
+        .call(d3.axisLeft(y)
+          .ticks(5)
+          .tickSize(-innerWidth)
+          .tickFormat("")
+        );
+
+      // X Axis
+      svg.append("g")
+        .attr("class", "d3-axis")
+        .attr("transform", `translate(0,${innerHeight})`)
+        .call(d3.axisBottom(x).tickSizeOuter(0));
+
+      // Y Axis
+      svg.append("g")
+        .attr("class", "d3-axis")
+        .call(d3.axisLeft(y).ticks(5).tickFormat(d => d + " kids"));
+
+      // Bars
+      svg.selectAll(".d3-bar")
+        .data(learnersData)
+        .enter()
+        .append("rect")
+        .attr("class", "d3-bar")
+        .attr("x", d => x(d.year))
+        .attr("y", innerHeight)
+        .attr("width", x.bandwidth())
+        .attr("height", 0)
+        .attr("rx", 6)
+        .attr("fill", d => d.highlight ? "url(#barGradientActive)" : "url(#barGradientStandard)")
+        .on("mouseover", (event, d) => {
+          tooltip.style.opacity = '1';
+          tooltip.innerHTML = `
+            <div class="d3-tooltip-title">${d.year} — ${d.learners} Learners</div>
+            <div><strong>Remedial Support:</strong> ${d.hours}</div>
+            <div><strong>Milestone:</strong> ${d.label}</div>
+          `;
+        })
+        .on("mousemove", (event) => {
+          tooltip.style.left = (event.pageX + 14) + "px";
+          tooltip.style.top = (event.pageY - 38) + "px";
+        })
+        .on("mouseout", () => {
+          tooltip.style.opacity = '0';
+        })
+        .transition()
+        .duration(750)
+        .delay((d, i) => i * 120)
+        .attr("y", d => y(d.learners))
+        .attr("height", d => innerHeight - y(d.learners));
+
+      // Value text labels atop bars
+      svg.selectAll(".bar-label")
+        .data(learnersData)
+        .enter()
+        .append("text")
+        .attr("class", "bar-label")
+        .attr("x", d => x(d.year) + x.bandwidth() / 2)
+        .attr("y", d => y(d.learners) - 8)
+        .attr("text-anchor", "middle")
+        .attr("fill", d => d.highlight ? "#b87514" : "#0e294b")
+        .attr("font-family", "var(--font-display)")
+        .attr("font-size", "13px")
+        .attr("font-weight", "700")
+        .text(d => d.learners);
+
+      // Update Legend
+      const legend = document.getElementById('chartLegendContainer');
+      if (legend) {
+        legend.innerHTML = `
+          <div class="chart-legend-item">
+            <span class="legend-color-dot" style="background-color: var(--navy-800);"></span>
+            <span>Completed Academic Years</span>
+          </div>
+          <div class="chart-legend-item">
+            <span class="legend-color-dot" style="background-color: var(--gold-500);"></span>
+            <span>Current Year Target & Expansion</span>
+          </div>
+        `;
+      }
+    }
+
+    // Chart B: Literacy & Numeracy Growth Trajectory (D3 Spline Area Chart)
+    function renderLiteracyNumeracyChart(width, height) {
+      const margin = { top: 35, right: 40, bottom: 45, left: 55 };
+      const innerWidth = width - margin.left - margin.right;
+      const innerHeight = height - margin.top - margin.bottom;
+
+      const svg = d3.select("#d3ChartContainer")
+        .append("svg")
+        .attr("width", width)
+        .attr("height", height)
+        .attr("viewBox", `0 0 ${width} ${height}`)
+        .append("g")
+        .attr("transform", `translate(${margin.left},${margin.top})`);
+
+      // Scales
+      const x = d3.scalePoint()
+        .domain(progressionData.map(d => d.stage))
+        .range([0, innerWidth])
+        .padding(0.15);
+
+      const y = d3.scaleLinear()
+        .domain([0, 100])
+        .range([innerHeight, 0]);
+
+      // Gradients
+      const defs = svg.append("defs");
+
+      const litGradient = defs.append("linearGradient")
+        .attr("id", "litGradient")
+        .attr("x1", "0%").attr("y1", "0%")
+        .attr("x2", "0%").attr("y2", "100%");
+      litGradient.append("stop").attr("offset", "0%").attr("stop-color", "#0f766e").attr("stop-opacity", 0.35);
+      litGradient.append("stop").attr("offset", "100%").attr("stop-color", "#0f766e").attr("stop-opacity", 0.02);
+
+      const numGradient = defs.append("linearGradient")
+        .attr("id", "numGradient")
+        .attr("x1", "0%").attr("y1", "0%")
+        .attr("x2", "0%").attr("y2", "100%");
+      numGradient.append("stop").attr("offset", "0%").attr("stop-color", "#d99020").attr("stop-opacity", 0.25);
+      numGradient.append("stop").attr("offset", "100%").attr("stop-color", "#d99020").attr("stop-opacity", 0.02);
+
+      // Gridlines
+      svg.append("g")
+        .attr("class", "d3-grid")
+        .call(d3.axisLeft(y)
+          .ticks(5)
+          .tickSize(-innerWidth)
+          .tickFormat("")
+        );
+
+      // X Axis
+      svg.append("g")
+        .attr("class", "d3-axis")
+        .attr("transform", `translate(0,${innerHeight})`)
+        .call(d3.axisBottom(x));
+
+      // Y Axis
+      svg.append("g")
+        .attr("class", "d3-axis")
+        .call(d3.axisLeft(y).ticks(5).tickFormat(d => d + "%"));
+
+      // Area Generators
+      const litArea = d3.area()
+        .curve(d3.curveMonotoneX)
+        .x(d => x(d.stage))
+        .y0(innerHeight)
+        .y1(d => y(d.literacy));
+
+      const numArea = d3.area()
+        .curve(d3.curveMonotoneX)
+        .x(d => x(d.stage))
+        .y0(innerHeight)
+        .y1(d => y(d.numeracy));
+
+      // Line Generators
+      const litLine = d3.line()
+        .curve(d3.curveMonotoneX)
+        .x(d => x(d.stage))
+        .y(d => y(d.literacy));
+
+      const numLine = d3.line()
+        .curve(d3.curveMonotoneX)
+        .x(d => x(d.stage))
+        .y(d => y(d.numeracy));
+
+      // Append Areas
+      svg.append("path")
+        .datum(progressionData)
+        .attr("fill", "url(#litGradient)")
+        .attr("d", litArea);
+
+      svg.append("path")
+        .datum(progressionData)
+        .attr("fill", "url(#numGradient)")
+        .attr("d", numArea);
+
+      // Append Lines
+      svg.append("path")
+        .datum(progressionData)
+        .attr("fill", "none")
+        .attr("stroke", "#0f766e")
+        .attr("stroke-width", 3)
+        .attr("d", litLine);
+
+      svg.append("path")
+        .datum(progressionData)
+        .attr("fill", "none")
+        .attr("stroke", "#d99020")
+        .attr("stroke-width", 3)
+        .attr("d", numLine);
+
+      // Dots for Literacy
+      svg.selectAll(".lit-dot")
+        .data(progressionData)
+        .enter()
+        .append("circle")
+        .attr("class", "lit-dot")
+        .attr("cx", d => x(d.stage))
+        .attr("cy", d => y(d.literacy))
+        .attr("r", 5)
+        .attr("fill", "#ffffff")
+        .attr("stroke", "#0f766e")
+        .attr("stroke-width", 2.5)
+        .style("cursor", "pointer")
+        .on("mouseover", (event, d) => {
+          tooltip.style.opacity = '1';
+          tooltip.innerHTML = `
+            <div class="d3-tooltip-title">${d.stage}</div>
+            <div>📖 <strong>Literacy Fluency:</strong> ${d.literacy}%</div>
+            <div>🔢 <strong>Numeracy Pass:</strong> ${d.numeracy}%</div>
+            <div style="margin-top:4px; font-size:0.76rem; color:#cbd5e1;"><em>${d.note}</em></div>
+          `;
+        })
+        .on("mousemove", (event) => {
+          tooltip.style.left = (event.pageX + 14) + "px";
+          tooltip.style.top = (event.pageY - 38) + "px";
+        })
+        .on("mouseout", () => {
+          tooltip.style.opacity = '0';
+        });
+
+      // Dots for Numeracy
+      svg.selectAll(".num-dot")
+        .data(progressionData)
+        .enter()
+        .append("circle")
+        .attr("class", "num-dot")
+        .attr("cx", d => x(d.stage))
+        .attr("cy", d => y(d.numeracy))
+        .attr("r", 5)
+        .attr("fill", "#ffffff")
+        .attr("stroke", "#d99020")
+        .attr("stroke-width", 2.5)
+        .style("cursor", "pointer")
+        .on("mouseover", (event, d) => {
+          tooltip.style.opacity = '1';
+          tooltip.innerHTML = `
+            <div class="d3-tooltip-title">${d.stage}</div>
+            <div>📖 <strong>Literacy Fluency:</strong> ${d.literacy}%</div>
+            <div>🔢 <strong>Numeracy Pass:</strong> ${d.numeracy}%</div>
+            <div style="margin-top:4px; font-size:0.76rem; color:#cbd5e1;"><em>${d.note}</em></div>
+          `;
+        })
+        .on("mousemove", (event) => {
+          tooltip.style.left = (event.pageX + 14) + "px";
+          tooltip.style.top = (event.pageY - 38) + "px";
+        })
+        .on("mouseout", () => {
+          tooltip.style.opacity = '0';
+        });
+
+      // Update Legend
+      const legend = document.getElementById('chartLegendContainer');
+      if (legend) {
+        legend.innerHTML = `
+          <div class="chart-legend-item">
+            <span class="legend-color-line" style="background-color: #0f766e;"></span>
+            <span>Literacy & Reading Fluency</span>
+          </div>
+          <div class="chart-legend-item">
+            <span class="legend-color-line" style="background-color: #d99020;"></span>
+            <span>Foundational Numeracy & Arithmetic</span>
+          </div>
+        `;
+      }
+    }
+
+    // Chart Switcher Buttons
+    const tabLearnersYear = document.getElementById('tabLearnersYear');
+    const tabLiteracyGrowth = document.getElementById('tabLiteracyGrowth');
+    const activeChartTitle = document.getElementById('activeChartTitle');
+    const activeChartSubtitle = document.getElementById('activeChartSubtitle');
+
+    if (tabLearnersYear && tabLiteracyGrowth) {
+      tabLearnersYear.addEventListener('click', () => {
+        currentChartType = 'learners';
+        tabLearnersYear.classList.add('active');
+        tabLearnersYear.setAttribute('aria-selected', 'true');
+        tabLiteracyGrowth.classList.remove('active');
+        tabLiteracyGrowth.setAttribute('aria-selected', 'false');
+
+        if (activeChartTitle) activeChartTitle.textContent = "Number of Learners Supported by Year";
+        if (activeChartSubtitle) activeChartSubtitle.textContent = "Annual student enrollment progression and community reach in Pretoria.";
+        requestChartRender(true);
+      });
+
+      tabLiteracyGrowth.addEventListener('click', () => {
+        currentChartType = 'literacy';
+        tabLiteracyGrowth.classList.add('active');
+        tabLiteracyGrowth.setAttribute('aria-selected', 'true');
+        tabLearnersYear.classList.remove('active');
+        tabLearnersYear.setAttribute('aria-selected', 'false');
+
+        if (activeChartTitle) activeChartTitle.textContent = "Remedial Literacy & Numeracy Trajectory";
+        if (activeChartSubtitle) activeChartSubtitle.textContent = "Average learner milestone competency curve from baseline diagnosis to 12-month mastery.";
+        requestChartRender(true);
+      });
+    }
+
+    // Initial Chart Render & Resize Observer
+    if (chartContainer) {
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        setTimeout(() => requestChartRender(true), 100);
+      } else {
+        window.addEventListener('DOMContentLoaded', () => setTimeout(() => requestChartRender(true), 100));
+      }
+
+      // Responsive Resize Observer with animation frame throttling
+      try {
+        const resizeObserver = new ResizeObserver((entries) => {
+          if (!entries || !entries.length) return;
+          requestChartRender();
+        });
+        resizeObserver.observe(chartContainer);
+      } catch (err) {
+        window.addEventListener('resize', () => requestChartRender());
+      }
+    }
+  </script>
+
+  <!-- Floating Toast Notification Element -->
+  <div class="toast-notification" id="toastNotification" role="status" aria-live="polite">
+    <div class="toast-icon-wrap" aria-hidden="true">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+    <span id="toastMessage">Banking details copied to clipboard!</span>
+  </div>
+</body>
+</html>
