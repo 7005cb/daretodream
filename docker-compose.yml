@@ -1,0 +1,11 @@
+services:
+  dare-to-dream:
+    build: .
+    container_name: dare-to-dream
+    restart: unless-stopped
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
